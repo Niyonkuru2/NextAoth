@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔖 Next.js Bookmarks App
 
-## Getting Started
+A simple full-stack application built with **Next.js 14 App Router**, **Drizzle ORM**, **Auth.js**, and **PostgreSQL** to allow users to log in and save personal bookmarks securely.
 
-First, run the development server:
+---
+
+## 🧰 Tech Stack
+
+- **Framework:** [Next.js 14 (App Router)](https://nextjs.org/)
+- **ORM:** [Drizzle ORM](https://orm.drizzle.team/)
+- **Authentication:** [Auth.js](https://authjs.dev/) (formerly NextAuth.js)
+- **Database:** PostgreSQL (via [pg](https://node-postgres.com/))
+- **Adapter:** [@auth/drizzle-adapter](https://authjs.dev/reference/adapter/drizzle)
+
+---
+
+## 📁 Folder Structure
+
+```bash
+client/
+│
+├── app/
+│   └── dashboard/             # Protected dashboard with bookmarks
+│       └── page.tsx           # Displays and handles bookmarks
+│       └── actions.ts         # Server actions (e.g. addBookmark)
+│
+├── db/
+│   ├── schema.ts              # Drizzle schema (bookmarks table)
+│   └── index.ts               # DB client setup
+│
+├── lib/
+│   └── auth.ts                # Auth.js configuration
+│
+├── .env.local                 # Environment variables
+├── README.md                  # Project documentation
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/yourusername/nextjs-bookmarks-app.git
+cd nextjs-bookmarks-app
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file and fill in the values:
+
+```env
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DATABASE
+GITHUB_ID=your_github_client_id
+GITHUB_SECRET=your_github_client_secret
+NEXTAUTH_SECRET=your_super_secret_string
+NEXTAUTH_URL=http://localhost:3000
+```
+
+> 💡 You can generate `NEXTAUTH_SECRET` using:  
+> `openssl rand -base64 32`
+
+---
+
+### 4. Push schema to your database
+
+```bash
+npx drizzle-kit push
+```
+
+> Ensure your database is running and accessible via `DATABASE_URL`.
+
+---
+
+### 5. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧪 Features
 
-## Learn More
+- 🔐 GitHub OAuth Login via Auth.js
+- 📄 Server Actions for secure form handling
+- 🔗 Add, view personal bookmarks
+- 🧱 Drizzle migration and schema typing
+- 🐘 PostgreSQL for data persistence
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 TODO / Improvements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [ ] Bookmark deletion and editing
+- [ ] Custom form validation
+- [ ] UI feedback (e.g. success toast)
+- [ ] Tags or categories for bookmarks
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🪪 License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License.  
+© 2025 [Your Name]
